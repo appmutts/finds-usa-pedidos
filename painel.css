@@ -46,3 +46,8 @@ button.tab .n{opacity:.8;margin-left:4px;font-weight:500}
 .pg{font-size:13px;font-weight:600;color:var(--ink)}
 .som{display:inline-flex;align-items:center;gap:6px}
 @media(min-width:700px){.card{padding:14px 18px}}
+.nota{font-size:13px;color:var(--muted);margin:0 0 12px}
+.vl{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-top:1px solid var(--line);margin-top:4px}.vl .vn{color:var(--muted);white-space:nowrap}
+.card .vl:first-of-type{border-top:0}
+.vcard{cursor:pointer}button.ghost.peq{padding:5px 9px;font-size:12px;white-space:nowrap}
+.tl{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;line-height:1.7}.tl .th{color:var(--muted);font-variant-numeric:tabular-nums}.tl .cor{color:var(--muted)}
