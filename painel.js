@@ -116,7 +116,7 @@ function atualizaSom(){
 
 async function carrega(){
   const [p,r,e]=await Promise.all([
-    sb.from('pedidos').select('id,carrinho_id,status,valor_centavos,criado_em,pago_em,comprador_nome,comprador_email,comprador_telefone,retirado_em,teste,dados_pagamento,pedido_itens(nome,quantidade,preco_centavos,produtos(teste))').order('criado_em',{ascending:false}).limit(300),
+    sb.from('pedidos').select('id,carrinho_id,status,valor_centavos,criado_em,pago_em,comprador_nome,comprador_email,comprador_telefone,retirado_em,teste,entrega_tipo,frete_a_combinar,entrega_cep,entrega_rua,entrega_numero,entrega_bairro,entrega_cidade,entrega_uf,entrega_complemento,dados_pagamento,pedido_itens(nome,quantidade,preco_centavos,produtos(teste))').order('criado_em',{ascending:false}).limit(300),
     sb.from('reservas').select('id,quantidade,expira_em,criado_em,status,teste,produtos(nome,teste)').eq('status','ativa').gt('expira_em',new Date().toISOString()).order('criado_em',{ascending:false}),
     sb.from('encomendas').select('id,nome,telefone,criado_em,produtos(nome,teste)').order('criado_em',{ascending:false}).limit(300)
   ]);
@@ -200,6 +200,13 @@ function telaPedidos(lista){
     if(p.comprador_nome){const s=el('span');s.append(ico('pessoa'),document.createTextNode(' '+p.comprador_nome));m.appendChild(s)}
     if(p.comprador_telefone){const a=el('a',null,p.comprador_telefone);a.href='https://wa.me/'+p.comprador_telefone.replace(/\D/g,'');a.target='_blank';a.rel='noopener noreferrer';const s=el('span');s.append(ico('zap'),document.createTextNode(' '),a);m.appendChild(s)}
     if(p.status==='pago'||p.status==='pago_sem_estoque'){const s=el('span');s.append(ico('caixa'),document.createTextNode(p.retirado_em?' Retirado':' Não retirado'));m.appendChild(s)}
+    if(p.entrega_tipo==='retirada'){const s=el('span');s.append(ico('caixa'),document.createTextNode(' Retirada'));m.appendChild(s)}
+    if(p.entrega_tipo==='entrega'){
+      const s=el('span');s.append(ico('caixa'),document.createTextNode(' Entrega \u00b7 frete a combinar'));m.appendChild(s);
+      /* endereço da cliente (painel é só do admin): cidade/bairro e, ao tocar, o completo */
+      const cb=[p.entrega_bairro,(p.entrega_cidade||'')+(p.entrega_uf?'/'+p.entrega_uf:'')].filter(Boolean).join(', ');
+      const full=(p.entrega_rua||'')+', '+(p.entrega_numero||'')+(p.entrega_complemento?' - '+p.entrega_complemento:'')+' - '+cb+(p.entrega_cep?' - CEP '+p.entrega_cep.replace(/^(\d{5})(\d{3})$/,'$1-$2'):'');
+      const d=el('details','end');d.appendChild(el('summary',null,'Endereço: '+cb));d.appendChild(el('div',null,full));c.appendChild(m);c.appendChild(d);corpo.appendChild(c);return}
     c.appendChild(m);corpo.appendChild(c);
   });
   setTimeout(()=>E.novos.clear(),3000);

@@ -51,3 +51,5 @@ button.tab .n{opacity:.8;margin-left:4px;font-weight:500}
 .card .vl:first-of-type{border-top:0}
 .vcard{cursor:pointer}button.ghost.peq{padding:5px 9px;font-size:12px;white-space:nowrap}
 .tl{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;line-height:1.7}.tl .th{color:var(--muted);font-variant-numeric:tabular-nums}.tl .cor{color:var(--muted)}
+
+.end{margin-top:6px;font-size:13px;color:var(--muted)}.end summary{cursor:pointer}.end div{margin-top:4px;color:var(--ink,#111);user-select:text}
